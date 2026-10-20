@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivist — Local-First Notes and Backlinks</title>
+<meta name="description" content="A local-first writing workspace with wiki links, backlinks, markdown preview, tags and a force-directed note graph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">A</span>
+      <div>
+        <strong>Archivist</strong>
+        <small>Local-first research notes</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="search">
+        <span>⌕</span>
+        <input type="search" id="search" placeholder="Search notes  /" aria-label="Search notes">
+      </label>
+      <button class="button ghost" id="graph-open" type="button">Graph</button>
+      <button class="button ghost" id="export" type="button">Export</button>
+      <button class="button ink" id="new-note" type="button">New note</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>Library</span>
+        <span id="note-count">07</span>
+      </div>
+      <div class="tags" id="tags"></div>
+      <div class="note-list" id="note-list"></div>
+      <div class="sidebar-foot">
+        <span class="dot"></span>
+        <span>Saved in this browser</span>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="document" id="document">
+        <div class="doc-head">
+          <div class="crumb">
+            <span id="note-tag">Note</span>
+            <span>/</span>
+            <span id="doc-date">Today</span>
+          </div>
+          <div class="doc-actions">
+            <button id="graph-inline" class="text-button" type="button">View connections</button>
+            <button id="delete-note" class="text-button danger" type="button">Delete</button>
+          </div>
+        </div>
+        <input id="title-input" class="title-input" type="text" placeholder="Untitled note" aria-label="Note title">
+        <div class="editor-grid">
+          <div class="editor-pane">
+            <div class="pane-label">
+              <span>Markdown</span>
+              <span id="word-count">0 words</span>
+            </div>
+            <textarea id="body-input" spellcheck="false" placeholder="Start writing. Link notes with [[double brackets]]."></textarea>
+            <div class="format-bar">
+              <button type="button" data-format="bold" title="Bold">B</button>
+              <button type="button" data-format="italic" title="Italic"><em>I</em></button>
+              <button type="button" data-format="heading" title="Heading">H</button>
+              <button type="button" data-format="list" title="List">≡</button>
+              <button type="button" data-format="link" title="Wiki link">[[ ]]</button>
+              <span class="format-hint">Select text, then apply</span>
+            </div>
+          </div>
+          <div class="preview-pane">
+            <div class="pane-label">
+              <span>Reading view</span>
+              <span id="read-time">1 min read</span>
+            </div>
+            <article class="preview" id="preview"></article>
+            <div class="backlinks">
+              <div class="backlinks-head">
+                <span>Linked from</span>
+                <span id="backlink-count">0</span>
+              </div>
+              <div id="backlinks"></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-foot">
+          <span id="updated">Edited just now</span>
+          <span id="link-count">0 outgoing links</span>
+        </div>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <span class="empty-mark">A</span>
+        <h1>No note selected</h1>
+        <p>Create a note or choose one from the library.</p>
+        <button class="button ink" id="empty-new" type="button">Start a note</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="graph-overlay" id="graph-overlay" hidden>
+  <div class="graph-card">
+    <div class="graph-head">
+      <div>
+        <p class="eyebrow">Knowledge map</p>
+        <h2>Connections between notes</h2>
+      </div>
+      <div class="graph-actions">
+        <span><i class="legend-line"></i>Wiki link</span>
+        <button id="graph-close" type="button" aria-label="Close graph">×</button>
+      </div>
+    </div>
+    <canvas id="graph"></canvas>
+    <p class="graph-hint">Drag a node to rearrange the map. Click a node to open its note.</p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
