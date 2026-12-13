@@ -4,6 +4,14 @@ A local-first writing workspace with wiki links, backlinks, tags and a force-dir
 
 **Live demo:** https://ayo-2010.github.io/archivist/
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Create, edit, search and delete notes, with everything saved in localStorage
